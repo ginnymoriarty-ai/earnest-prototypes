@@ -94,6 +94,48 @@ function initImprovedSearch() {
 
 // --- Broken Search UI ---
 
+function initBrokenSearch() {
+  const input = document.getElementById('broken-input');
+  const list = document.getElementById('broken-results');
+  const empty = document.getElementById('broken-empty');
+
+  function renderResults(results) {
+    list.innerHTML = '';
+    results.forEach(school => {
+      const li = document.createElement('li');
+      li.className = 'result-item';
+      li.innerHTML = `<span class="result-name">${school.name}</span><span class="result-location">${school.city}, ${school.state}</span>`;
+      li.addEventListener('click', () => {
+        input.value = school.name;
+        list.innerHTML = '';
+        empty.hidden = true;
+      });
+      list.appendChild(li);
+    });
+  }
+
+  input.addEventListener('input', () => {
+    const q = input.value.trim();
+    if (!q) {
+      list.innerHTML = '';
+      empty.hidden = true;
+      return;
+    }
+    // Flash the error state briefly on every keystroke — replicates the actual bug
+    list.innerHTML = '';
+    empty.hidden = false;
+    setTimeout(() => {
+      const results = brokenSearchSchools(q);
+      renderResults(results);
+      if (results.length === 0) {
+        empty.hidden = false;
+      } else {
+        empty.hidden = true;
+      }
+    }, 400);
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   if (document.getElementById('improved-input') && typeof initImprovedSearch === 'function') initImprovedSearch();
   if (document.getElementById('broken-input') && typeof initBrokenSearch === 'function') initBrokenSearch();
