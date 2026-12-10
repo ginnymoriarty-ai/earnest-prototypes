@@ -4,8 +4,10 @@ window.BROKEN_SCHOOLS = [
   { name: "UCLA Anderson School of Management", city: "Los Angeles", state: "CA" },
   { name: "UCLA School of Dentistry", city: "Los Angeles", state: "CA" },
   { name: "UCLA School of Law", city: "Los Angeles", state: "CA" },
+  { name: "UCLA School of Medicine", city: "Los Angeles", state: "CA" },
   { name: "UCLA School of Nursing", city: "Los Angeles", state: "CA" },
   { name: "UCLA School of Theater, Film and Television", city: "Los Angeles", state: "CA" },
+  { name: "University of California, Los Angeles School of Medicine", city: "Los Angeles", state: "CA" },
   { name: "University of California, Los Angeles", city: "Los Angeles", state: "CA" },
   // Other UC system
   { name: "UC Berkeley School of Law", city: "Berkeley", state: "CA" },
@@ -102,7 +104,12 @@ window.BROKEN_SCHOOLS = [
 ];
 
 // CLEAN_SCHOOLS: no sub-colleges; only parent institutions
-window.CLEAN_SCHOOLS = window.BROKEN_SCHOOLS.filter(s => !s.name.startsWith("UCLA ") && !s.name.startsWith("UC Berkeley School") && !s.name.startsWith("UC Davis School"));
+window.CLEAN_SCHOOLS = window.BROKEN_SCHOOLS.filter(s =>
+  !s.name.startsWith("UCLA ") &&
+  !s.name.startsWith("UC Berkeley School") &&
+  !s.name.startsWith("UC Davis School") &&
+  !s.name.startsWith("University of California, Los Angeles School")
+);
 
 // SYNONYMS: lowercase keys → canonical school name
 window.SYNONYMS = {
@@ -110,7 +117,12 @@ window.SYNONYMS = {
   "uc los angeles": "University of California, Los Angeles",
   "university of california la": "University of California, Los Angeles",
   "university of california, la": "University of California, Los Angeles",
-  "univerity of california": "University of California, Los Angeles",  // intentional typo for demo
+  "university of california los angeles": "University of California, Los Angeles",
+  "univerity of california": "University of California, Los Angeles",
+  "ulca": "University of California, Los Angeles",
+  "uccla": "University of California, Los Angeles",
+  "uclaa": "University of California, Los Angeles",
+  "ucal": "University of California, Los Angeles",
   "usc": "University of Southern California",
   "nyu": "New York University",
   "mit": "Massachusetts Institute of Technology",
@@ -125,3 +137,6 @@ window.SYNONYMS = {
   "ohio state": "Ohio State University",
   "unc": "University of North Carolina at Chapel Hill",
 };
+
+// TYPO_SYNONYMS: keys that trigger a "Did you mean?" banner in the improved search
+window.TYPO_SYNONYMS = new Set(["ulca", "uccla", "uclaa", "ucal", "univerity of california"]);

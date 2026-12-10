@@ -40,6 +40,38 @@ body {
   color: var(--text-muted);
   line-height: 1.5;
 }
+.demo-instructions {
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-muted);
+  max-width: 600px;
+  margin: 0 auto 28px;
+  padding: 10px 20px;
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+  line-height: 1.6;
+}
+.demo-instructions strong { color: var(--text); }
+
+/* === Main Layout (comparison + sidebar) === */
+.main-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  padding: 0 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+@media (min-width: 1040px) {
+  .main-layout {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 48px;
+  }
+}
 
 /* === Comparison Layout === */
 .comparison {
@@ -47,9 +79,10 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 40px;
-  padding: 0 20px;
-  max-width: 920px;
-  margin: 0 auto;
+  padding: 0;
+  max-width: none;
+  margin: 0;
+  flex-shrink: 0;
 }
 @media (min-width: 900px) {
   .comparison {
@@ -115,7 +148,6 @@ body {
   color: var(--green-dark);
   letter-spacing: -0.5px;
 }
-.edu-logo span { color: var(--green); }
 .edu-menu-icon {
   width: 20px;
   height: 14px;
@@ -181,6 +213,17 @@ body {
   color: var(--text-muted);
 }
 
+/* === Modal Scrim === */
+.modal-scrim {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1;
+}
+
 /* === Bottom Sheet Modal === */
 .modal-overlay {
   position: absolute;
@@ -194,6 +237,7 @@ body {
   box-shadow: 0 -4px 24px rgba(0,0,0,0.12);
   display: flex;
   flex-direction: column;
+  z-index: 2;
 }
 .modal-drag-handle {
   width: 36px;
@@ -289,6 +333,21 @@ body {
   padding-left: 8px;
 }
 
+/* === Did You Mean === */
+.did-you-mean {
+  font-size: 11px;
+  color: var(--text-muted);
+  padding: 7px 2px 6px;
+  font-style: italic;
+  border-bottom: 1px solid var(--gray-100);
+  margin-bottom: 2px;
+}
+.did-you-mean strong {
+  color: var(--green-dark);
+  font-style: normal;
+  font-weight: 700;
+}
+
 /* === Empty / Error States === */
 .empty-state {
   font-size: 13px;
@@ -310,8 +369,9 @@ body {
 /* === What Changed Section === */
 .what-changed {
   max-width: 900px;
-  margin: 56px auto 0;
-  padding: 0 24px;
+  margin: 0;
+  padding: 0;
+  width: 100%;
 }
 .what-changed h2 {
   font-size: 20px;
@@ -327,6 +387,21 @@ body {
 }
 @media (min-width: 600px) {
   .changes-grid { grid-template-columns: repeat(2, 1fr); }
+}
+/* Sidebar layout on wide screens */
+@media (min-width: 1040px) {
+  .main-layout > .what-changed {
+    min-width: 240px;
+    max-width: 300px;
+    padding-top: 28px;
+  }
+  .main-layout > .what-changed h2 {
+    text-align: left;
+    font-size: 17px;
+  }
+  .main-layout .changes-grid {
+    grid-template-columns: 1fr;
+  }
 }
 .change-card {
   background: var(--white);

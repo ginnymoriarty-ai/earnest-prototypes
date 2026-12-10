@@ -1,5 +1,10 @@
 // --- Search Logic ---
 
+function getDidYouMean(query) {
+  const q = query.trim().toLowerCase();
+  return (typeof TYPO_SYNONYMS !== 'undefined' && TYPO_SYNONYMS.has(q)) ? SYNONYMS[q] : null;
+}
+
 function searchSchools(query) {
   const q = query.trim().toLowerCase();
   if (!q) return [];
@@ -54,6 +59,7 @@ function initImprovedSearch() {
   const input = document.getElementById('improved-input');
   const list = document.getElementById('improved-results');
   const empty = document.getElementById('improved-empty');
+  const didYouMeanEl = document.getElementById('improved-did-you-mean');
   let debounceTimer = null;
 
   function renderResults(results) {
@@ -61,11 +67,18 @@ function initImprovedSearch() {
     results.forEach((school, i) => {
       const li = document.createElement('li');
       li.className = 'result-item' + (i === 0 ? ' result-top' : '');
-      li.innerHTML = `<span class="result-name">${school.name}</span><span class="result-location">${school.city}, ${school.state}</span>`;
+      const nameSpan = document.createElement('span');
+      nameSpan.className = 'result-name';
+      nameSpan.textContent = school.name;
+      const locSpan = document.createElement('span');
+      locSpan.className = 'result-location';
+      locSpan.textContent = school.city + ', ' + school.state;
+      li.append(nameSpan, locSpan);
       li.addEventListener('click', () => {
         input.value = school.name;
         list.innerHTML = '';
         empty.hidden = true;
+        if (didYouMeanEl) didYouMeanEl.hidden = true;
       });
       list.appendChild(li);
     });
@@ -77,10 +90,20 @@ function initImprovedSearch() {
     if (!q) {
       list.innerHTML = '';
       empty.hidden = true;
+      if (didYouMeanEl) didYouMeanEl.hidden = true;
       return;
     }
     debounceTimer = setTimeout(() => {
       const results = searchSchools(q);
+      const suggestion = getDidYouMean(q);
+      if (didYouMeanEl) {
+        if (suggestion) {
+          didYouMeanEl.innerHTML = 'Did you mean: <strong>' + suggestion + '</strong>?';
+          didYouMeanEl.hidden = false;
+        } else {
+          didYouMeanEl.hidden = true;
+        }
+      }
       renderResults(results);
       if (results.length === 0) {
         empty.innerHTML = `Can't find your school? <a class="help-link" href="#">Contact our Help Center</a>`;
@@ -104,7 +127,13 @@ function initBrokenSearch() {
     results.forEach(school => {
       const li = document.createElement('li');
       li.className = 'result-item';
-      li.innerHTML = `<span class="result-name">${school.name}</span><span class="result-location">${school.city}, ${school.state}</span>`;
+      const nameSpan = document.createElement('span');
+      nameSpan.className = 'result-name';
+      nameSpan.textContent = school.name;
+      const locSpan = document.createElement('span');
+      locSpan.className = 'result-location';
+      locSpan.textContent = school.city + ', ' + school.state;
+      li.append(nameSpan, locSpan);
       li.addEventListener('click', () => {
         input.value = school.name;
         list.innerHTML = '';

@@ -13,6 +13,9 @@
     <p>The school search on the Education page is the funnel's lowest-converting step. Here's what we're changing.</p>
   </header>
 
+  <p class="demo-instructions">Try searching for <strong>"UCLA"</strong> or <strong>"University of California, Los Angeles"</strong> in both frames — then try a misspelling like <strong>"ULCA"</strong> or <strong>"Univerity of California"</strong> to see how each handles it.</p>
+
+  <div class="main-layout">
   <section class="comparison">
 
     <!-- LEFT: Current broken experience -->
@@ -22,7 +25,7 @@
         <div class="edu-page-bg">
           <!-- Earnest nav bar -->
           <div class="edu-top-bar">
-            <div class="edu-logo">earn<span>e</span>st</div>
+            <div class="edu-logo">earnest</div>
             <div class="edu-menu-icon">
               <span></span><span></span><span></span>
             </div>
@@ -42,11 +45,13 @@
               <div class="edu-input-mock">2021</div>
             </div>
           </div>
+          <!-- Dark scrim over page when modal opens -->
+          <div class="modal-scrim"></div>
           <!-- Bottom sheet modal -->
           <div class="modal-overlay" id="modal-broken">
             <div class="modal-drag-handle"></div>
             <button class="modal-close" aria-label="Close">&#x2715;</button>
-            <p class="modal-hint">Try: "UCLA" · "Univerity of California"</p>
+            <p class="modal-hint">Try: "UCLA" · "University of California, Los Angeles"</p>
             <label class="modal-label" for="broken-input">College or school name</label>
             <input
               type="text"
@@ -71,7 +76,7 @@
         <div class="edu-page-bg">
           <!-- Earnest nav bar -->
           <div class="edu-top-bar">
-            <div class="edu-logo">earn<span>e</span>st</div>
+            <div class="edu-logo">earnest</div>
             <div class="edu-menu-icon">
               <span></span><span></span><span></span>
             </div>
@@ -91,6 +96,8 @@
               <div class="edu-input-mock">2021</div>
             </div>
           </div>
+          <!-- Dark scrim over page when modal opens -->
+          <div class="modal-scrim"></div>
           <!-- Bottom sheet modal -->
           <div class="modal-overlay" id="modal-improved">
             <div class="modal-drag-handle"></div>
@@ -104,6 +111,7 @@
               autocomplete="off"
             />
             <div class="results-fixed" id="improved-results-container">
+              <p class="did-you-mean" id="improved-did-you-mean" hidden></p>
               <ul class="results-list" id="improved-results"></ul>
               <p class="empty-state" id="improved-empty" hidden></p>
             </div>
@@ -144,6 +152,7 @@
       </div>
     </div>
   </section>
+  </div><!-- /.main-layout -->
 
   <footer class="proto-footer">
     <p>Prototype · <a href="https://docs.google.com/document/d/1moSUjHtpaCFpnyRbgb_OaV2fWILcnSAtQqKyorYSHLA/edit" target="_blank">PRD</a></p>
