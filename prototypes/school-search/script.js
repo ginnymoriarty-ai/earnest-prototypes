@@ -48,7 +48,51 @@ function brokenSearchSchools(query) {
     .slice(0, 8);
 }
 
-// --- UI Wiring (added in Tasks 5 and 6) ---
+// --- Improved Search UI ---
+
+function initImprovedSearch() {
+  const input = document.getElementById('improved-input');
+  const list = document.getElementById('improved-results');
+  const empty = document.getElementById('improved-empty');
+  let debounceTimer = null;
+
+  function renderResults(results) {
+    list.innerHTML = '';
+    results.forEach((school, i) => {
+      const li = document.createElement('li');
+      li.className = 'result-item' + (i === 0 ? ' result-top' : '');
+      li.innerHTML = `<span class="result-name">${school.name}</span><span class="result-location">${school.city}, ${school.state}</span>`;
+      li.addEventListener('click', () => {
+        input.value = school.name;
+        list.innerHTML = '';
+        empty.hidden = true;
+      });
+      list.appendChild(li);
+    });
+  }
+
+  input.addEventListener('input', () => {
+    clearTimeout(debounceTimer);
+    const q = input.value.trim();
+    if (!q) {
+      list.innerHTML = '';
+      empty.hidden = true;
+      return;
+    }
+    debounceTimer = setTimeout(() => {
+      const results = searchSchools(q);
+      renderResults(results);
+      if (results.length === 0) {
+        empty.innerHTML = `Can't find your school? <a class="help-link" href="#">Contact our Help Center</a>`;
+        empty.hidden = false;
+      } else {
+        empty.hidden = true;
+      }
+    }, 150);
+  });
+}
+
+// --- Broken Search UI ---
 
 document.addEventListener('DOMContentLoaded', () => {
   if (document.getElementById('improved-input') && typeof initImprovedSearch === 'function') initImprovedSearch();
