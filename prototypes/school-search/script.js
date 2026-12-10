@@ -51,6 +51,6 @@ function brokenSearchSchools(query) {
 // --- UI Wiring (added in Tasks 5 and 6) ---
 
 document.addEventListener('DOMContentLoaded', () => {
-  if (document.getElementById('improved-input')) initImprovedSearch();
-  if (document.getElementById('broken-input')) initBrokenSearch();
+  if (document.getElementById('improved-input') && typeof initImprovedSearch === 'function') initImprovedSearch();
+  if (document.getElementById('broken-input') && typeof initBrokenSearch === 'function') initBrokenSearch();
 });
