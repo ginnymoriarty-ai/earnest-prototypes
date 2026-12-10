@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Search: Before vs. After</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="page-header">
+    <h1>School Search: Before vs. After</h1>
+    <p>The school search on the Education page is the funnel's lowest-converting step. Here's what we're changing.</p>
+  </header>
+
+  <section class="comparison">
+
+    <!-- LEFT: Current broken experience -->
+    <div class="comparison-col">
+      <div class="comparison-label current">CURRENT</div>
+      <div class="phone-frame">
+        <div class="edu-page-bg">
+          <!-- Earnest nav bar -->
+          <div class="edu-top-bar">
+            <div class="edu-logo">earn<span>e</span>st</div>
+            <div class="edu-menu-icon">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+          <!-- Progress -->
+          <div class="edu-get-rates">Get Rates</div>
+          <div class="edu-progress-bar"><div class="edu-progress-fill"></div></div>
+          <!-- Page content behind modal -->
+          <div class="edu-page-content">
+            <h2>Education</h2>
+            <div class="edu-field">
+              <label>DEGREE TYPE</label>
+              <div class="edu-input-mock">Bachelor's Degree</div>
+            </div>
+            <div class="edu-field">
+              <label>GRADUATION YEAR</label>
+              <div class="edu-input-mock">2021</div>
+            </div>
+          </div>
+          <!-- Bottom sheet modal -->
+          <div class="modal-overlay" id="modal-broken">
+            <div class="modal-drag-handle"></div>
+            <button class="modal-close" aria-label="Close">&#x2715;</button>
+            <p class="modal-hint">Try searching for UCLA</p>
+            <label class="modal-label" for="broken-input">College or school name</label>
+            <input
+              type="text"
+              id="broken-input"
+              class="school-input"
+              placeholder="Start typing..."
+              autocomplete="off"
+            />
+            <div class="results-fixed" id="broken-results-container">
+              <ul class="results-list" id="broken-results"></ul>
+              <p class="error-flash" id="broken-empty" hidden>We couldn't find that school</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Improved experience -->
+    <div class="comparison-col">
+      <div class="comparison-label improved">IMPROVED</div>
+      <div class="phone-frame">
+        <div class="edu-page-bg">
+          <!-- Earnest nav bar -->
+          <div class="edu-top-bar">
+            <div class="edu-logo">earn<span>e</span>st</div>
+            <div class="edu-menu-icon">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+          <!-- Progress -->
+          <div class="edu-get-rates">Get Rates</div>
+          <div class="edu-progress-bar"><div class="edu-progress-fill"></div></div>
+          <!-- Page content behind modal -->
+          <div class="edu-page-content">
+            <h2>Education</h2>
+            <div class="edu-field">
+              <label>DEGREE TYPE</label>
+              <div class="edu-input-mock">Bachelor's Degree</div>
+            </div>
+            <div class="edu-field">
+              <label>GRADUATION YEAR</label>
+              <div class="edu-input-mock">2021</div>
+            </div>
+          </div>
+          <!-- Bottom sheet modal -->
+          <div class="modal-overlay" id="modal-improved">
+            <div class="modal-drag-handle"></div>
+            <button class="modal-close" aria-label="Close">&#x2715;</button>
+            <label class="modal-label" for="improved-input">College or school name</label>
+            <input
+              type="text"
+              id="improved-input"
+              class="school-input"
+              placeholder="Start typing..."
+              autocomplete="off"
+            />
+            <div class="results-fixed" id="improved-results-container">
+              <ul class="results-list" id="improved-results"></ul>
+              <p class="empty-state" id="improved-empty" hidden></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="what-changed">
+    <h2>What changed</h2>
+    <div class="changes-grid">
+      <div class="change-card">
+        <div class="icon">✓</div>
+        <h3>Abbreviations work</h3>
+        <p>Type "UCLA" and find it instantly — no need to know the full legal name</p>
+      </div>
+      <div class="change-card">
+        <div class="icon">✓</div>
+        <h3>Misspellings handled</h3>
+        <p>Close-enough gets you there; one wrong letter won't strand you</p>
+      </div>
+      <div class="change-card">
+        <div class="icon">✓</div>
+        <h3>Sub-colleges removed</h3>
+        <p>One entry per university — no departments, programs, or schools in the list</p>
+      </div>
+      <div class="change-card">
+        <div class="icon">✓</div>
+        <h3>Relevancy-first sorting</h3>
+        <p>Most commonly selected schools appear at the top</p>
+      </div>
+      <div class="change-card">
+        <div class="icon">✓</div>
+        <h3>No "not found" flash</h3>
+        <p>Results wait until you pause — no false alarm while you're still typing</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="proto-footer">
+    <p>Prototype · <a href="https://docs.google.com/document/d/1moSUjHtpaCFpnyRbgb_OaV2fWILcnSAtQqKyorYSHLA/edit" target="_blank">PRD</a></p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
