@@ -249,8 +249,10 @@ body {
 
 /* === Results Container (fixed height — no layout jump) === */
 .results-fixed {
-  flex: 1;
+  flex: 0 0 320px;  /* don't grow or shrink */
   height: 320px;
+  min-height: 320px;
+  max-height: 320px;
   overflow-y: auto;
   margin-top: 8px;
   -webkit-overflow-scrolling: touch;
